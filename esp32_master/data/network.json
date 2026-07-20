@@ -1,0 +1,10 @@
+{
+  "ipMode": "DHCP",
+  "staticIP": "",
+  "subnetMask": "255.255.255.0",
+  "gatewayIP": "",
+  "primaryDNS": "8.8.8.8",
+  "secondaryDNS": "8.8.4.4",
+  "hostname": "esp32-gateway",
+  "ntpServer": "pool.ntp.org"
+}

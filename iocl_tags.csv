@@ -1,0 +1,39 @@
+tag_id,slave_id,tag_name,address,datatype,scan_rate,unit,reg_count
+T001,1,MS Petrol Tank Level,0,float,2000,mm,1
+T002,1,HSD Diesel Tank Level,1,float,2000,mm,1
+T003,1,MS Water Bottom Level,2,float,5000,mm,1
+T004,1,HSD Water Bottom Level,3,float,5000,mm,1
+T005,1,MS Product Temperature,4,float,5000,°C×10,1
+T006,1,HSD Product Temperature,5,float,5000,°C×10,1
+T007,1,MS Net Volume,6,int,2000,L,1
+T008,1,HSD Net Volume,7,int,2000,L,1
+T009,1,MS Tank Status,8,int,2000,,1
+T010,1,HSD Tank Status,9,int,2000,,1
+T011,1,MS Ullage,10,int,5000,L,1
+T012,1,HSD Ullage,11,int,5000,L,1
+T013,1,Ambient Temperature,12,float,10000,°C×10,1
+T014,1,ATG Alarm Status,13,int,1000,,1
+T015,1,Power Source,14,int,5000,,1
+T016,1,Generator Run Hours,15,int,60000,h,1
+T017,1,MS Fuel Density,16,float,30000,kg/m³×10,1
+T018,1,HSD Fuel Density,17,float,30000,kg/m³×10,1
+T019,1,Sump Sensor Status,18,int,2000,,1
+T020,1,Dispenser 1 Flow Rate,19,float,1000,L/min×10,1
+T021,1,Dispenser 2 Flow Rate,20,float,1000,L/min×10,1
+T022,1,Dispenser 3 Flow Rate,21,float,1000,L/min×10,1
+T023,1,Dispenser 4 Flow Rate,22,float,1000,L/min×10,1
+T024,1,Dispenser 1 Nozzle Status,23,int,1000,,1
+T025,1,Dispenser 2 Nozzle Status,24,int,1000,,1
+T026,1,Dispenser 3 Nozzle Status,25,int,1000,,1
+T027,1,Dispenser 4 Nozzle Status,26,int,1000,,1
+T028,1,Dispenser 1 Volume Today,27,int,1000,L,1
+T029,1,Dispenser 2 Volume Today,28,int,1000,L,1
+T030,1,Dispenser 3 Volume Today,29,int,1000,L,1
+T031,1,Dispenser 4 Volume Today,30,int,1000,L,1
+T032,1,MS Selling Price,31,int,60000,paise/L,1
+T033,1,HSD Selling Price,32,int,60000,paise/L,1
+T034,1,Total Transactions Today,33,int,5000,,1
+T035,1,Dispenser Fault Status,34,int,1000,,1
+T036,1,MS Nozzle Preset Volume,35,int,30000,L,1
+T037,1,HSD Nozzle Preset Volume,36,int,30000,L,1
+T038,1,Emergency Stop Status,37,int,1000,,1

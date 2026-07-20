@@ -1,0 +1,7 @@
+{
+  "broker": "192.168.96.49",
+  "port": 1883,
+  "useTLS": false,
+  "username": "",
+  "password": ""
+}

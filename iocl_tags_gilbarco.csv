@@ -1,0 +1,17 @@
+tag_id,slave_id,tag_name,address,datatype,scan_rate,unit,reg_count
+T040,1,Nozzle 1 Status,0,int,1000,,1
+T041,1,Nozzle 1 Price,1,float,1000,INR,1
+T042,1,Nozzle 1 Volume,2,float,1000,L,1
+T043,1,Nozzle 1 Amount,3,float,1000,INR,1
+T044,1,Nozzle 1 Start Volume Total,4,float,1000,L,1
+T045,1,Nozzle 1 End Volume Total,5,float,1000,L,1
+T046,1,Nozzle 1 Start Amount Total,6,float,1000,INR,1
+T047,1,Nozzle 1 End Amount Total,7,float,1000,INR,1
+T050,1,Nozzle 2 Status,8,int,1000,,1
+T051,1,Nozzle 2 Price,9,float,1000,INR,1
+T052,1,Nozzle 2 Volume,10,float,1000,L,1
+T053,1,Nozzle 2 Amount,11,float,1000,INR,1
+T054,1,Nozzle 2 Start Volume Total,12,float,1000,L,1
+T055,1,Nozzle 2 End Volume Total,13,float,1000,L,1
+T056,1,Nozzle 2 Start Amount Total,14,float,1000,INR,1
+T057,1,Nozzle 2 End Amount Total,15,float,1000,INR,1

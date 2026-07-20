@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESP32 Gateway - Local Provisioning</title>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --panel-bg: rgba(17, 24, 39, 0.7);
+            --primary: #00e5ff;
+            --secondary: #ff007f;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.05);
+            --success: #39ff14;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: var(--panel-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            text-align: center;
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        h2 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 14px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 8px rgba(0, 229, 255, 0.2);
+        }
+
+        button {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary), #00b0ff);
+            border: none;
+            border-radius: 8px;
+            color: #000;
+            font-weight: 700;
+            padding: 12px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            opacity: 0.9;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+        }
+
+        .secondary-btn {
+            background: linear-gradient(135deg, var(--secondary), #d500f9);
+            color: #fff;
+            margin-top: 10px;
+        }
+
+        .secondary-btn:hover {
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.4);
+        }
+
+        .status {
+            text-align: center;
+            font-size: 0.9rem;
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .status.success {
+            background: rgba(57, 255, 20, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(57, 255, 20, 0.2);
+            display: block;
+        }
+
+        .status.error {
+            background: rgba(255, 0, 127, 0.1);
+            color: var(--secondary);
+            border: 1px solid rgba(255, 0, 127, 0.2);
+            display: block;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(11, 15, 25, 0.9);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(0, 229, 255, 0.1);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>GATEWAY CONFIG</h1>
+        <div class="subtitle">Local Provisioning Portal</div>
+
+        <!-- Gateway Settings -->
+        <div class="section">
+            <h2>Gateway Configuration</h2>
+            <form id="gatewayForm">
+                <div class="form-group">
+                    <label for="gateway_id">Gateway ID</label>
+                    <input type="text" id="gateway_id" placeholder="Enter Gateway ID" required>
+                </div>
+                <button type="submit">Save Gateway ID & Apply</button>
+            </form>
+        </div>
+
+        <!-- WiFi Settings -->
+        <div class="section">
+            <h2>Wi-Fi Configuration</h2>
+            <form id="wifiForm">
+                <div class="form-group">
+                    <label for="wifi_ssid">SSID (Network Name)</label>
+                    <input type="text" id="wifi_ssid" placeholder="Enter WiFi SSID" required>
+                </div>
+                <div class="form-group">
+                    <label for="wifi_pass">Password</label>
+                    <input type="password" id="wifi_pass" placeholder="••••••••" required>
+                </div>
+                <button type="submit">Save Wi-Fi & Apply</button>
+            </form>
+        </div>
+
+        <!-- MQTT Settings -->
+        <div class="section">
+            <h2>MQTT Broker Configuration</h2>
+            <form id="mqttForm">
+                <div class="form-group">
+                    <label for="mqtt_broker">Broker Host/IP</label>
+                    <input type="text" id="mqtt_broker" placeholder="e.g. 192.168.1.100" required>
+                </div>
+                <div class="form-group">
+                    <label for="mqtt_port">Port</label>
+                    <input type="number" id="mqtt_port" value="1883" required>
+                </div>
+                <div class="form-group">
+                    <label for="mqtt_user">Username (Optional)</label>
+                    <input type="text" id="mqtt_user" placeholder="Username">
+                </div>
+                <div class="form-group">
+                    <label for="mqtt_pass">Password (Optional)</label>
+                    <input type="password" id="mqtt_pass" placeholder="••••••••">
+                </div>
+                <button type="submit" class="secondary-btn">Save MQTT Broker Settings</button>
+            </form>
+        </div>
+
+        <div id="statusBox" class="status"></div>
+    </div>
+
+    <!-- Rebooting Overlay -->
+    <div id="rebootOverlay" class="overlay">
+        <div class="spinner"></div>
+        <h2 style="color: var(--primary); font-size: 1.5rem; margin-bottom: 8px;">APPLYING CONFIGURATION</h2>
+        <p style="color: var(--text-muted);">Gateway is rebooting. Reconnect to your main WiFi network.</p>
+    </div>
+
+    <script>
+        const statusBox = document.getElementById('statusBox');
+        const rebootOverlay = document.getElementById('rebootOverlay');
+
+        function showStatus(text, type) {
+            statusBox.innerText = text;
+            statusBox.className = 'status ' + type;
+            setTimeout(() => {
+                statusBox.style.display = 'none';
+            }, 5000);
+        }
+
+        // Load configs
+        window.addEventListener('load', () => {
+            fetch('/api/gateway')
+                .then(res => res.json())
+                .then(data => {
+                    if (data.gatewayId) document.getElementById('gateway_id').value = data.gatewayId;
+                })
+                .catch(err => console.error('Failed to load Gateway ID', err));
+
+            fetch('/api/wifi')
+                .then(res => res.json())
+                .then(data => {
+                    if (data.ssid) document.getElementById('wifi_ssid').value = data.ssid;
+                })
+                .catch(err => console.error('Failed to load WiFi details', err));
+
+            fetch('/api/mqtt')
+                .then(res => res.json())
+                .then(data => {
+                    if (data.broker) document.getElementById('mqtt_broker').value = data.broker;
+                    if (data.port) document.getElementById('mqtt_port').value = data.port;
+                    if (data.username) document.getElementById('mqtt_user').value = data.username;
+                    if (data.password) document.getElementById('mqtt_pass').value = data.password;
+                })
+                .catch(err => console.error('Failed to load MQTT details', err));
+        });
+
+        // Submit WiFi settings
+        document.getElementById('wifiForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const ssid = document.getElementById('wifi_ssid').value;
+            const password = document.getElementById('wifi_pass').value;
+
+            fetch('/api/wifi', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ ssid, password })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'ok') {
+                    rebootOverlay.classList.add('active');
+                } else {
+                    showStatus('Failed to update WiFi configuration', 'error');
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                showStatus('Network error occurred', 'error');
+            });
+        });
+
+        // Submit MQTT settings
+        document.getElementById('mqttForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const broker = document.getElementById('mqtt_broker').value;
+            const port = parseInt(document.getElementById('mqtt_port').value, 10);
+            const username = document.getElementById('mqtt_user').value;
+            const password = document.getElementById('mqtt_pass').value;
+
+            fetch('/api/mqtt', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ broker, port, username, password })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'ok') {
+                    showStatus('MQTT Broker settings saved successfully', 'success');
+                } else {
+                    showStatus('Failed to update MQTT settings', 'error');
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                showStatus('Network error occurred', 'error');
+            });
+        });
+
+        // Submit Gateway settings
+        document.getElementById('gatewayForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const gatewayId = document.getElementById('gateway_id').value;
+
+            fetch('/api/gateway', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ gatewayId })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'ok') {
+                    rebootOverlay.classList.add('active');
+                } else {
+                    showStatus('Failed to update Gateway ID configuration', 'error');
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                showStatus('Network error occurred', 'error');
+            });
+        });
+    </script>
+</body>
+</html>

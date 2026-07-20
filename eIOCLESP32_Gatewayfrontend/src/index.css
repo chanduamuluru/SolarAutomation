@@ -1,0 +1,336 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-tech: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --bg-darker: #ffffff;
+  --bg-dark: #f8fafc;
+  --bg-card: #ffffff;
+  --border-glow: rgba(37, 99, 235, 0.12);
+
+  --neon-cyan: #0284c7;
+  /* High contrast sky blue */
+  --neon-pink: #db2777;
+  /* High contrast pink */
+  --neon-green: #16a34a;
+  /* High contrast green */
+  --neon-orange: #ea580c;
+  /* High contrast orange */
+
+  --glow-shadow-cyan: 0 2px 10px rgba(2, 132, 199, 0.1);
+  --glow-shadow-pink: 0 2px 10px rgba(219, 39, 119, 0.1);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  /* Entire dashboard background is white */
+  color: #000000;
+  /* High contrast black text */
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Light Mode Subtle Grid Overlay */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(37, 99, 235, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 99, 235, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: -2;
+}
+
+/* IOCL Watermark Logo in Page Background — Original Brand Colours */
+body::after {
+  content: "";
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(80vw, 700px);
+  height: min(80vw, 700px);
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxMjAgMTM1Jz48Y2lyY2xlIGN4PSc2MCcgY3k9JzU3JyByPSc1NCcgZmlsbD0nIzAwMzM5OScgZmlsbC1vcGFjaXR5PScwLjIyJy8+PGNpcmNsZSBjeD0nNjAnIGN5PSc1Nycgcj0nNDggZmlsbD0nI0ZGNjYwMCcgZmlsbC1vcGFjaXR5PScwLjMwJy8+PHJlY3QgeD0nMTAnIHk9JzQyJyB3aWR0aD0nMTAwJyBoZWlnaHQ9JzMwJyBmaWxsPSd3aGl0ZScgZmlsbC1vcGFjaXR5PScwLjU1Jy8+PHRleHQgeD0nNjAnIHk9JzYyJyBmaWxsPSnIzAwMzM5OScgZmlsbC1vcGFjaXR5PScwLjc1JyBmb250LXNpemU9JzExJyBmb250LXdlaWdodD0nOTAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZic+4KSH4KSC4KSh4KS/4KSv4KSo4KSR4KSv4KSyPC90ZXh0Pjx0ZXh0IHg9JzYwJyB5PScxMjUnIGZpbGw9JyMwMDMzOTknIGZpbGwtb3BhY2l0eT0nMC42NScgZm9udC1zaXplPScxMycgZm9udC13ZWlnaHQ9JzkwMCcgdGV4dC1hbmNob3I9J21pZGRsZScgZm9udC1mYW1pbHk9J0FyaWFsLHNhbnMtc2VyaWYnPkluZGlhbk9pbDwvdGV4dD48L3N2Zz4=");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 1;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* Light Mode Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-left: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(37, 99, 235, 0.18);
+  border-radius: 4px;
+  border: 1px solid rgba(37, 99, 235, 0.05);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(37, 99, 235, 0.35);
+}
+
+/* Light Mode Glassmorphic / Card Panel */
+.glass-panel {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow:
+    0 4px 18px 0 rgba(0, 0, 0, 0.04),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  color: #000000;
+}
+
+.glass-panel::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.3), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.glass-panel:hover::after {
+  opacity: 1;
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(37, 99, 235, 0.25);
+  box-shadow:
+    0 10px 30px 0 rgba(37, 99, 235, 0.06),
+    0 0 15px rgba(37, 99, 235, 0.1),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  transform: translateY(-2px);
+}
+
+/* Premium Light Mode Borders */
+.neon-border-cyan {
+  border: 1px solid rgba(2, 132, 199, 0.2) !important;
+  box-shadow: 0 2px 10px rgba(2, 132, 199, 0.04);
+}
+
+.neon-border-pink {
+  border: 1px solid rgba(219, 39, 119, 0.2) !important;
+  box-shadow: 0 2px 10px rgba(219, 39, 119, 0.04);
+}
+
+/* Pulsing & Glow effects */
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    opacity: 0.85;
+    box-shadow: 0 0 4px rgba(22, 163, 74, 0.3);
+  }
+
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 12px rgba(22, 163, 74, 0.6);
+  }
+}
+
+@keyframes pulse-glow-cyan {
+
+  0%,
+  100% {
+    opacity: 0.85;
+    box-shadow: 0 0 4px rgba(2, 132, 199, 0.3);
+  }
+
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 12px rgba(2, 132, 199, 0.6);
+  }
+}
+
+.glow-active {
+  animation: pulse-glow 2s infinite alternate;
+}
+
+.glow-active-cyan {
+  animation: pulse-glow-cyan 2s infinite alternate;
+}
+
+.glow-text-cyan {
+  color: var(--neon-cyan);
+  font-weight: 600;
+}
+
+.glow-text-pink {
+  color: var(--neon-pink);
+  font-weight: 600;
+}
+
+.glow-text-green {
+  color: var(--neon-green);
+  font-weight: 600;
+}
+
+/* Premium Badges for Light Mode */
+.cyber-badge {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 0.72rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cyber-badge-cyan {
+  background: rgba(2, 132, 199, 0.06);
+  border: 1px solid rgba(2, 132, 199, 0.2);
+  color: #0369a1;
+}
+
+.cyber-badge-pink {
+  background: rgba(219, 39, 119, 0.06);
+  border: 1px solid rgba(219, 39, 119, 0.2);
+  color: #be185d;
+}
+
+.cyber-badge-green {
+  background: rgba(22, 163, 74, 0.06);
+  border: 1px solid rgba(22, 163, 74, 0.2);
+  color: #15803d;
+}
+
+.cyber-badge-orange {
+  background: rgba(234, 88, 12, 0.06);
+  border: 1px solid rgba(234, 88, 12, 0.2);
+  color: #c2410c;
+}
+
+/* Keyframes for text-blink */
+@keyframes text-blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.text-blink {
+  animation: text-blink 1.5s infinite;
+}
+
+/* Global table header cells override to ensure solid black text */
+.MuiTableCell-head {
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+/* Black placeholder for firmware version tag input */
+#input-firmware-version::placeholder {
+  color: #000000 !important;
+  opacity: 0.62 !important;
+}
+
+/* --- Dark Mode Styles --- */
+
+/* Body Background */
+body.dark-mode {
+  background-color: #0f172a;
+  color: #ffffff;
+}
+
+/* Subtle Grid Overlay */
+body.dark-mode::before {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+}
+
+/* Watermark optimized for Dark Mode */
+body.dark-mode::after {
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxMjAgMTM1Jz48Y2lyY2xlIGN4PSc2MCcgY3k9JzU3JyByPSc1NCcgZmlsbD0nIzAwMzM5OScvPjxjaXJjbGUgY3g9JzYwJyBjeT0nNTcnIHI9JzQ4JyBmaWxsPScjZmY2NjAwJy8+PHJlY3QgeD0nMTAnIHk9JzQyJyB3aWR0aD0nMTAwJyBoZWlnaHQ9JzMwJyBmaWxsPScjZmZmZmZmJy8+PHRleHQgeD0nNjAnIHk9JzYyJyBmaWxsPSjIzMDAzMzk5JyBmb250LXNpemU9JzExJyBmb250LXdlaWdodD0nOTAwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZic+4KSH4KSC4KSh4KS/4KSv4KSo4KSR4KSv4KSyPC90ZXh0Pjx0ZXh0IHg9JzYwJyB5PScxMjUnIGZpbGw9JyNmZmZmZmYnIGZvbnQtc2l6ZT0nMTMnIGZvbnQtd2VpZ2h0PSc5MDAnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGZvbnQtZmFtaWx5PSdBcmlhbCxzYW5zLXNlcmlmJz5JbmRpYW5PaWw8L3RleHQ+PC9zdmc+");
+  opacity: 0.25;
+}
+
+/* Scrollbars in Dark Mode */
+body.dark-mode ::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Dark Mode Glassmorphic / Card Panel */
+body.dark-mode .glass-panel {
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 18px 0 rgba(0, 0, 0, 0.2);
+  color: #ffffff;
+}
+
+body.dark-mode .glass-panel::after {
+  background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.4), transparent);
+}
+
+body.dark-mode .glass-panel-hover:hover {
+  border-color: rgba(37, 99, 235, 0.4);
+  box-shadow:
+    0 10px 30px 0 rgba(0, 0, 0, 0.3),
+    0 0 15px rgba(37, 99, 235, 0.15);
+}
+
+/* Dark Mode Table Headers */
+body.dark-mode .MuiTableCell-head {
+  color: #ffffff !important;
+}
+
+/* Dark Mode Input borders and placeholders */
+body.dark-mode #input-firmware-version {
+  border: 1px solid rgba(255, 255, 255, 0.23) !important;
+}
+
+body.dark-mode #input-firmware-version::placeholder {
+  color: #ffffff !important;
+  opacity: 0.5 !important;
+}

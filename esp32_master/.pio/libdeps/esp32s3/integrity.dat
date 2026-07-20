@@ -1,0 +1,10 @@
+NTPClient
+ModbusMaster
+ArduinoOTA
+SPI
+adafruit/Adafruit ILI9341@^1.6.0
+adafruit/Adafruit GFX Library@^1.11.9
+PubSubClient
+AsyncTCP@1.1.1
+me-no-dev/ESPAsyncWebServer@3.6.0
+ArduinoJson
